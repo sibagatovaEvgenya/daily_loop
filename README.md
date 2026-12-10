@@ -76,7 +76,54 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. База данных
+### 3. Установка uv
+
+Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Linux / macOS:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Проверка:
+
+```bash
+uv --version
+```
+
+### 4. Настройка зеркала пакетов (для России)
+
+Создайте или откройте `pyproject.toml` и добавьте индекс:
+
+```toml
+[[tool.uv.index]]
+name = "mirror"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+```
+
+Либо задайте переменную окружения:
+
+```bash
+# Windows (PowerShell)
+$env:UV_INDEX_URL = "https://pypi.tuna.tsinghua.edu.cn/simple"
+
+# Linux / macOS
+export UV_INDEX_URL="https://pypi.tuna.tsinghua.edu.cn/simple"
+```
+
+### 5. Установка зависимостей
+
+```bash
+uv sync
+```
+
+### 6. База данных
 
 Создайте БД и пользователя:
 
@@ -91,30 +138,30 @@ CREATE DATABASE daily_loop OWNER daily_loop;
 DATABASE_URL=postgresql+psycopg://daily_loop:daily_loop@localhost:5432/daily_loop
 ```
 
-Если используете `asyncpg` или другой драйвер — поправьте схему (`postgresql+asyncpg://...`). Убедитесь, что драйвер есть в `requirements.txt`.
+Если используете `asyncpg` или другой драйвер — поправьте схему (`postgresql+asyncpg://...`). Убедитесь, что драйвер есть в зависимостях.
 
-### 4. Миграции / создание таблиц
+### 7. Миграции
 
-Если используете Alembic:
-
-```bash
-alembic upgrade head
-```
-
-Если таблицы создаются через `Base.metadata.create_all(engine)` в `main.py` — просто запустите приложение (шаг 5), таблицы создадутся при старте.
-
-### 5. Запуск бэкенда
+Из папки `backend`:
 
 ```bash
 cd backend
-uvicorn main:app --reload --port 8000
+uv run alembic upgrade head
+```
+
+### 8. Запуск бэкенда
+
+Из корня проекта:
+
+```bash
+uv run python run.py
 ```
 
 - API: `http://localhost:8000/api`
 - Swagger: `http://localhost:8000/docs`
 - ReDoc: `http://localhost:8000/redoc`
 
-### 6. Запуск фронтенда
+### 9. Запуск фронтенда
 
 ```bash
 cd frontend
@@ -128,27 +175,19 @@ npm run dev
 
 `backend/seed.py` использует **Faker** для генерации реалистичных данных: пользователи, привычки, отметки за последние недели, новости.
 
-### Установка Faker
-
-```bash
-pip install faker
-```
-
-Или добавьте `Faker` в `requirements.txt`.
-
 ### Запуск
 
 Из папки `backend`:
 
 ```bash
 cd backend
-python seed.py
+uv run python seed.py
 ```
 
 Из корня проекта (если в `backend/` есть `__init__.py` и импорты вида `from backend.xxx`):
 
 ```bash
-python -m backend.seed
+uv run python -m backend.seed
 ```
 
 Выберите один способ, который работает у вас, и используйте его.
@@ -228,9 +267,10 @@ users
 ### Полезные команды
 
 ```bash
-# бэкенд (из backend/)
-uvicorn main:app --reload --port 8000
-python seed.py
+# бэкенд (из корня проекта)
+uv run python run.py
+uv run alembic -c backend/alembic.ini upgrade head
+uv run python -m backend.seed
 
 # фронтенд (из frontend/)
 npm run dev
@@ -238,7 +278,7 @@ npm run build
 npm run preview
 
 # линтеры (если настроены)
-ruff check backend
+uv run ruff check backend
 npm run lint
 ```
 
@@ -258,3 +298,5 @@ npm run lint
 | `422` при `POST /habits` | `goal_days` пришёл строкой `""` | отправляйте `null` или число |
 | Пустая таблица после `seed.py` | скрипт пишет в другую БД | проверьте `DATABASE_URL` в окружении, под которым запускаете seed |
 | CORS-ошибка | фронт и бэк на разных портах без прокси | настройте `CORSMiddleware` в `main.py` или прокси в `vite.config.js` |
+| Медленная установка пакетов | нет доступа к pypi.org из РФ | настройте зеркало (см. шаг 4) |
+| `run.py` не найден | запуск не из корня | выполните `uv run python run.py` из корня `app_daily_loop/` |
