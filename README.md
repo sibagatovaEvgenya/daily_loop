@@ -36,6 +36,7 @@ app_daily_loop/
 │   ├── repositories/       # доступ к БД (HabitRepository, MarkRepository, ...)
 │   ├── services/           # бизнес-логика (HabitService, StatsService)
 │   ├── schemas/            # Pydantic-схемы (HabitCreate, HabitOut, MarkOut, ...)
+│   ├── alembic/            # миграции
 │   ├── database.py         # engine, SessionLocal, Base
 │   ├── dependencies.py     # get_db, get_current_user
 │   ├── seed.py             # наполнение БД через Faker
@@ -47,8 +48,10 @@ app_daily_loop/
 │   │   ├── css/            # variables.css, components.css, habits.css
 │   │   └── ...
 │   └── vite.config.js
+├── run.py                  # запуск бэкенда из корня
 ├── .gitignore
-├── requirements.txt
+├── pyproject.toml
+├── uv.lock
 ├── .env.example
 └── README.md
 ```
