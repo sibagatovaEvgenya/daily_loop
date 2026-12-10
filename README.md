@@ -12,6 +12,9 @@
 | Аутентификация | JWT (Bearer), хеширование паролей |
 | Наполнение БД | Faker (`backend/seed.py`) |
 
+<img width="1855" height="849" alt="screen_app" src="https://github.com/user-attachments/assets/629deeec-aaed-4d23-b3a7-12e3f52a8bf1" />
+
+
 ## Возможности
 
 - **Календарь** — просмотр дней, событий, привязка к привычкам.
