@@ -61,19 +61,11 @@ app_daily_loop/
 - PostgreSQL 14+
 - Node.js 18+ и npm
 
-### 2. Клонирование и окружение
+### 2. Клонирование
 
 ```bash
 git clone <repo-url> app_daily_loop
 cd app_daily_loop
-
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux / macOS
-source .venv/bin/activate
-
-pip install -r requirements.txt
 ```
 
 ### 3. Установка uv
