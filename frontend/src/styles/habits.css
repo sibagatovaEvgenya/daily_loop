@@ -1,0 +1,229 @@
+/* Таблица привычек */
+.table-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3d4668 transparent;
+}
+.table-scroll::-webkit-scrollbar { height: 6px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #3d4668; border-radius: 10px; }
+
+.habit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.habit-table th {
+  text-align: center;
+  padding: 8px 4px 6px;
+  color: #aab4d4;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+.habit-table th.habit-name-col,
+.habit-table td.habit-name-cell {
+  text-align: left;
+  padding-left: 10px;
+  min-width: 130px;
+}
+
+.habit-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.week-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5ff;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(90, 110, 200, 0.2);
+  white-space: nowrap;
+}
+
+.check-cell input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #5f7aff;
+  cursor: pointer;
+  transition: 0.1s;
+}
+.check-cell input[type="checkbox"]:hover { transform: scale(1.15); }
+
+.habit-progress-cell { min-width: 80px; }
+
+.progress-bar-bg {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 30px;
+  height: 7px;
+  width: 100%;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 7px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #6a8aff, #b6c8ff);
+  transition: width 0.3s;
+}
+.progress-text {
+  font-size: 0.7rem;
+  color: var(--text-accent);
+  font-weight: 600;
+  display: block;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.goal-cell {
+  font-size: 0.75rem;
+  color: #9aaacc;
+  white-space: nowrap;
+}
+
+/* ===== Еженедельные привычки ===== */
+.weekly-weeks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1200px) {
+  .weekly-weeks-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .weekly-weeks-grid { grid-template-columns: 1fr; }
+}
+
+.week-block {
+  background: var(--bg-muted);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  padding: 16px 18px;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.week-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.week-block-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #cbd5ff;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(90, 110, 200, 0.25);
+  letter-spacing: 0.3px;
+}
+
+.week-block-percent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #aab8ff;
+}
+
+.week-habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.week-habit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  transition: background var(--t-fast);
+}
+
+.week-habit-row:hover {
+  background: var(--bg-muted-hover);
+}
+
+.week-habit-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #5f7aff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.1s;
+}
+
+.week-habit-row input[type="checkbox"]:hover {
+  transform: scale(1.15);
+}
+
+.week-habit-name {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  color: #d6defa;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 4px 2px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color var(--t-fast), background var(--t-fast);
+  border-radius: 4px;
+}
+
+.week-habit-name:hover {
+  background: var(--bg-muted-hover);
+}
+
+.week-habit-name:focus {
+  border-bottom-color: var(--accent);
+  background: rgba(106, 126, 255, 0.08);
+}
+
+.week-block-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.week-block-progress .progress-bar-bg {
+  flex: 1;
+  height: 10px;
+}
+
+.week-block-progress .progress-fill {
+  height: 10px;
+  background: linear-gradient(90deg, #7a9aff, #b6c8ff);
+}
+
+.week-block-progress .progress-count {
+  font-size: 0.75rem;
+  color: #9aaacc;
+  white-space: nowrap;
+  min-width: 70px;
+}
+
+.week-block-progress .progress-percent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #aab8ff;
+  min-width: 46px;
+  text-align: right;
+}

@@ -1,0 +1,54 @@
+:root {
+  /* Цвета фона */
+  --bg-1: #1a1e2b;
+  --bg-2: #0b0d14;
+  --bg-panel: rgba(20, 24, 35, 0.55);
+  --bg-sidebar: linear-gradient(145deg, rgba(26, 30, 44, 0.7), rgba(14, 18, 28, 0.85));
+  --bg-card: linear-gradient(145deg, rgba(38, 45, 65, 0.5), rgba(18, 22, 34, 0.7));
+  --bg-card-hover: linear-gradient(145deg, rgba(48, 58, 88, 0.6), rgba(24, 28, 44, 0.8));
+  --bg-input: rgba(0, 0, 0, 0.3);
+  --bg-muted: rgba(255, 255, 255, 0.02);
+  --bg-muted-hover: rgba(255, 255, 255, 0.03);
+
+  /* Текст */
+  --text: #f0f2f8;
+  --text-strong: #dfe6ff;
+  --text-muted: #9aa5c0;
+  --text-dim: #7d89aa;
+  --text-accent: #b8c6ff;
+
+  /* Акцент */
+  --accent: #6a7eff;
+  --accent-light: #b9c6ff;
+  --accent-strong: #3b4fb0;
+  --accent-glow: #2a3a8a;
+
+  /* Границы */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(140, 170, 255, 0.3);
+
+  /* Радиусы */
+  --radius-xl: 42px;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 40px;
+
+  /* Блюр */
+  --blur-lg: 24px;
+  --blur-md: 16px;
+  --blur-sm: 8px;
+
+  /* Тени */
+  --shadow-app: 0 30px 50px -20px rgba(0, 0, 0, 0.8),
+                inset 0 1px 2px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 15px 30px -15px rgba(0, 0, 0, 0.7),
+                 inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  --shadow-glow: 0 0 16px #2f46a0;
+
+  /* Переходы */
+  --t-fast: 0.15s ease;
+  --t-mid: 0.2s ease;
+}
+

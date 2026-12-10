@@ -1,0 +1,17 @@
+body,
+button,
+input,
+select {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

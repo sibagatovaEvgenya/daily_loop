@@ -1,0 +1,65 @@
+/* Основной стеклянный контейнер */
+.app {
+  display: flex;
+  width: 1440px;
+  max-width: 100%;
+  height: 900px;
+  max-height: 95vh;
+  background: var(--bg-panel);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-app);
+  overflow: hidden;
+}
+
+/* ЛЕВАЯ ПАНЕЛЬ */
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(var(--blur-sm));
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: inset -2px 0 20px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+/* Меню */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ПРАВАЯ ЧАСТЬ */
+.main {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3c4460 #181c28;
+}
+
+.main::-webkit-scrollbar { width: 6px; }
+.main::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 10px; }
+.main::-webkit-scrollbar-thumb { background: #3d4668; border-radius: 10px; }
+
+.screen.hidden { display: none; }
+
+/* Адаптив */
+@media (max-width: 800px) {
+  .app {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+  }
+  .sidebar {
+    width: 100%;
+  }
+}
